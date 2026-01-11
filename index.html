@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>朱沅雅 - 工业设计作品集</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ThePeakFontPlus_V1_001 字体引入 */
+        @font-face {
+            font-family: 'ThePeakFontPlus_V1_001';
+            src: url('assets/fonts/ThePeakFontPlus_V1_001.woff2') format('woff2'),
+                 url('assets/fonts/ThePeakFontPlus_V1_001.woff') format('woff'),
+                 url('assets/fonts/ThePeakFontPlus_V1_001.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FFB6C1; /* 浅粉色 */
+            --secondary: #FFD700; /* 金黄色 */
+            --accent: #87CEEB; /* 天蓝色 */
+            --title:#402739;
+            --text: #5D4037; /* 深棕色 */
+            --background: #FFF8E1; /* 米黄色 */
+            --card: #FFFFFF; /* 白色 */
+            --shadow: rgba(255, 182, 193, 0.3);
+        }
+
+        body {
+            font-family: 'ThePeakFontPlus_V1_001', sans-serif;
+            background: linear-gradient(135deg, #FFF8E1 0%, #FFE4E1 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* 英雄区域 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 背景视频 */
+        .hero-background-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        /* 白色遮罩层 */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.5);
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--title);
+        }
+
+        .hero-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        /* 关于我 */
+        .about {
+            padding: 100px 0;
+            background: var(--background);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .profile-photo {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            box-shadow: 0 10px 30px var(--shadow);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* 作品集 */
+        .portfolio {
+            padding: 100px 0;
+            background: white;
+        }
+
+        /* 轮播容器 */
+        .portfolio-carousel-container {
+            position: relative;
+            width: 100%;
+            margin: 2rem 0;
+        }
+
+        .portfolio-carousel-wrapper {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .portfolio-grid {
+            display: flex;
+            gap: 2rem;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+
+        .portfolio-grid .portfolio-item {
+            flex: 0 0 calc((100% - 5 * 2rem) / 6); /* 6列布局 */
+            min-width: 0; /* 防止内容溢出 */
+        }
+
+        /* 箭头按钮 */
+        .carousel-prev,
+        .carousel-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--card);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-prev {
+            left: -25px;
+        }
+
+        .carousel-next {
+            right: -25px;
+        }
+
+        .carousel-prev:hover,
+        .carousel-next:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-prev:active,
+        .carousel-next:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .carousel-prev.disabled,
+        .carousel-next.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* 指示器 */
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.3);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+
+        .carousel-dot:hover {
+            background: rgba(0, 0, 0, 0.5);
+            transform: scale(1.2);
+        }
+
+        .carousel-dot.active {
+            background: var(--primary);
+            width: 24px;
+            border-radius: 6px;
+        }
+
+        .portfolio-item {
+            background: var(--card);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            object-position: center;
+            background: var(--primary);
+            display: block;
+        }
+
+        .portfolio-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .portfolio-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+            line-height: 1.4;
+            height: 2.1rem; /* 固定高度：1.5rem * 1.4 ≈ 2.1rem */
+            overflow: hidden;
+        }
+
+        .portfolio-content p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            min-height: 6.4rem; /* 固定4行高度：1.6 * 4 = 6.4rem */
+            max-height: 6.4rem;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            line-clamp: 4;
+            -webkit-box-orient: vertical;
+            margin-bottom: 0;
+        }
+
+        .portfolio-content .btn {
+            margin-top: auto;
+        }
+
+        /* 项目详情模态框 */
+        .project-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 1000px;
+            max-height: 90vh;
+            margin: auto;
+            background: var(--card);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            z-index: 2001;
+        }
+
+        .project-modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            font-size: 24px;
+            color: var(--text);
+            cursor: pointer;
+            z-index: 2002;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--primary);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .project-detail {
+            padding: 3rem;
+        }
+
+        .project-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .project-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .project-subtitle {
+            font-size: 1.2rem;
+            color: var(--text);
+            opacity: 0.8;
+        }
+
+        .project-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+            align-items: start;
+        }
+
+        .project-image-section {
+            position: relative;
+            align-self: start;
+        }
+
+        .project-main-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .project-images-container {
+            display: none;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 0;
+        }
+
+        .project-images-container.active {
+            display: grid;
+        }
+
+        .project-detail-image {
+            width: 100%;
+            height: auto;
+            max-height: none;
+            object-fit: contain;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s ease;
+            display: block;
+        }
+
+        .project-detail-image:hover {
+            transform: scale(1.02);
+        }
+
+        /* 视频样式（与图片保持一致） */
+        .project-detail-image video {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        /* iframe嵌入视频样式 */
+        .project-detail-iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .project-detail-iframe:hover {
+            transform: none; /* iframe不支持transform */
+        }
+
+        /* 图片可点击样式 */
+        .project-detail-image {
+            cursor: pointer;
+        }
+
+        .project-detail-image video {
+            cursor: default; /* 视频不显示手型光标 */
+        }
+
+        /* 大图查看模态框 */
+        .image-viewer-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10000;
+            background: rgba(0, 0, 0, 0.95);
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-viewer-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .image-viewer-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+
+        .image-viewer-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10001;
+        }
+
+        .image-viewer-content img,
+        .image-viewer-content video {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .image-viewer-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 2.5rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10002;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease, transform 0.2s ease;
+            line-height: 1;
+        }
+
+        .image-viewer-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .image-viewer-prev,
+        .image-viewer-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 3rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10002;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease, transform 0.2s ease;
+            line-height: 1;
+        }
+
+        .image-viewer-prev {
+            left: 20px;
+        }
+
+        .image-viewer-next {
+            right: 20px;
+        }
+
+        .image-viewer-prev:hover,
+        .image-viewer-next:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .image-viewer-prev:disabled,
+        .image-viewer-next:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .image-viewer-counter {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            z-index: 10002;
+        }
+
+        .project-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .project-section {
+            background: var(--background);
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .project-section h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .project-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        .project-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .project-section ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .project-section ul li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .project-footer {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 2px solid var(--background);
+        }
+
+        .modal-back-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* 技能 */
+        .skills {
+            padding: 100px 0;
+            background: var(--background);
+        }
+
+        .skills-layout {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .skills-left {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .skill-thinking {
+            text-align: left;
+            margin-bottom: 1rem;
+        }
+
+        .skill-thinking h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--text);
+        }
+
+        .skill-thinking p {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
+        .skill-domain {
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .skill-domain:last-of-type {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .skill-domain-content {
+            flex: 1;
+        }
+
+        .skill-domain-image {
+            flex-shrink: 0;
+            width: 200px;
+            text-align: right;
+        }
+
+        .skill-domain-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .skill-domain-number {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .skill-domain-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--text);
+        }
+
+        .skill-domain-content p {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            padding: 0.4rem 0.9rem;
+            background: rgba(255, 182, 193, 0.2);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+
+        /* 联系我 */
+        .contact {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form form {
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .contact-info {
+            margin-top: 3rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .contact-item i {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .contact-item span {
+            font-weight: 500;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: var(--text);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .image-viewer-prev,
+            .image-viewer-next {
+                width: 50px;
+                height: 50px;
+                font-size: 2rem;
+            }
+
+            .image-viewer-prev {
+                left: 10px;
+            }
+
+            .image-viewer-next {
+                right: 10px;
+            }
+
+            .image-viewer-close {
+                top: 10px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+                font-size: 2rem;
+            }
+
+            .image-viewer-content {
+                max-width: 95%;
+                max-height: 85vh;
+            }
+
+            .image-viewer-counter {
+                bottom: 20px;
+                font-size: 0.9rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+
+            .profile-photo {
+                width: 250px;
+                height: 250px;
+            }
+
+            /* 移动端项目详情模态框 */
+            .modal-content {
+                width: 95%;
+                max-height: 95vh;
+                border-radius: 15px;
+            }
+
+            .project-detail {
+                padding: 2rem 1.5rem;
+            }
+
+            .project-title {
+                font-size: 2rem;
+            }
+
+            .project-body {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .project-main-image {
+                height: 250px;
+                font-size: 3rem;
+            }
+
+            .project-images-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .project-detail-image {
+                height: auto;
+                max-height: none;
+            }
+
+            .modal-close {
+                top: 10px;
+                right: 10px;
+                width: 35px;
+                height: 35px;
+                font-size: 20px;
+            }
+
+            /* 移动端技能布局 */
+            .skills-layout {
+                max-width: 100%;
+                gap: 2rem;
+            }
+
+            .skill-thinking h3 {
+                font-size: 1.3rem;
+            }
+
+            .skill-thinking p {
+                font-size: 1.05rem;
+            }
+
+            .skill-domain {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .skill-domain-image {
+                width: 100%;
+                text-align: center;
+            }
+
+            .skill-domain-content h3 {
+                font-size: 1.3rem;
+            }
+
+            .skill-domain-content p {
+                font-size: 1.05rem;
+            }
+
+            .skill-tag {
+                font-size: 0.8rem;
+                padding: 0.35rem 0.75rem;
+            }
+
+            /* 移动端轮播 */
+            .portfolio-grid {
+                gap: 1rem; /* 移动端使用较小的gap */
+            }
+            
+            .portfolio-grid .portfolio-item {
+                flex: 0 0 calc(100% - 0rem); /* 1列布局 */
+            }
+
+            .carousel-prev {
+                left: 10px;
+            }
+
+            .carousel-next {
+                right: 10px;
+            }
+
+            .carousel-prev,
+            .carousel-next {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+        }
+
+        /* 平板端响应式 */
+        @media (min-width: 769px) and (max-width: 1200px) {
+            .portfolio-grid .portfolio-item {
+                flex: 0 0 calc((100% - 2 * 2rem) / 3); /* 3列布局 */
+            }
+        }
+
+        /* 大桌面端响应式 - 1行3列布局 */
+        @media (min-width: 1201px) {
+            .portfolio-grid .portfolio-item {
+                flex: 0 0 calc((100% - 2 * 2rem) / 3); /* 3列布局，每行3个 */
+            }
+        }
+
+        /* 移动端联系方式样式 */
+        @media (max-width: 768px) {
+            .contact-info {
+                margin-top: 2rem;
+            }
+
+            .contact-item {
+                font-size: 1rem;
+            }
+
+            .contact-item i {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">朱沅雅</div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#portfolio">作品集</a></li>
+                <li><a href="#skills">技能</a></li>
+                <li><a href="#contact">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="hero">
+        <!-- 背景视频 -->
+        <video class="hero-background-video" autoplay loop muted playsinline>
+            <source src="assets/background-video.mp4" type="video/mp4">
+        </video>
+        <!-- 白色遮罩层 -->
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>朱沅雅</h1>
+                <h2>浙江大学工业设计2023级本科生</h2>
+                <p>用温暖的设计语言，创造治愈人心的产品体验</p>
+                <a href="#portfolio" class="btn">查看作品</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">关于我</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>设计理念</h3>
+                    <p>我相信设计应该是有温度的，能够触动人心的。作为一名工业设计专业的学生，我致力于通过设计解决实际问题，同时传递温暖和治愈的力量。</p>
+                    <h3>专业背景</h3>
+                    <p>浙江大学工业设计专业2023级本科生，专注于产品设计、用户体验设计和人机交互设计。热爱探索设计与心理学、社会学的交叉领域。</p>
+                </div>
+                <div class="about-image">
+                    <img src="assets/profile-photo.jpg" alt="朱沅雅" class="profile-photo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品集 -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2 class="section-title">作品集</h2>
+            <div class="portfolio-carousel-container">
+                <button class="carousel-prev" aria-label="上一页">‹</button>
+                <div class="portfolio-carousel-wrapper">
+                    <div class="portfolio-grid">
+                        <div class="portfolio-item">
+                            <img src="assets/project-1/project-1.png" alt="Braille Bloom盲文药历" class="portfolio-img">
+                            <div class="portfolio-content">
+                                <h3>Braille Bloom</h3>
+                                <p>专为视障群体设计的"药盒+周历"二合一产品，辅助其独立、安全地管理每日用药。</p>
+                                <a href="#" class="btn" data-project="1">查看详情</a>
+                            </div>
+                        </div>
+                        <div class="portfolio-item">
+                            <video src="assets/project-2/project-2.mp4" class="portfolio-img" autoplay loop muted playsinline></video>
+                            <div class="portfolio-content">
+                                <h3>汴京雅集</h3>
+                                <p>网易《逆水寒》IP衍生的沉浸式国风市集活动，融合游戏经典场景与AR技术，主打"实景探案"玩法。</p>
+                                <a href="#" class="btn" data-project="2">查看详情</a>
+                            </div>
+                        </div>
+                        <div class="portfolio-item">
+                            <img src="assets/project-3/project-3.png" alt="AlertMassage Pillow" class="portfolio-img">
+                            <div class="portfolio-content">
+                                <h3>AlertMassage Pillow</h3>
+                                <p>集"实时监测"与"主动干预"于一体的智能车载硬件，通过生理信号分析与物理刺激手段，辅助驾驶员保持清醒。</p>
+                                <a href="#" class="btn" data-project="3">查看详情</a>
+                            </div>
+                        </div>
+                        <div class="portfolio-item">
+                            <video src="assets/project-4/project-4.mp4" class="portfolio-img" autoplay loop muted playsinline></video>
+                            <div class="portfolio-content">
+                                <h3>MindNest</h3>
+                                <p>针对18-35岁人群焦虑痛点的MR情绪疗愈系统，倡导"去医疗化"和"自然疗愈"的沉浸式心理按摩仪。</p>
+                                <a href="#" class="btn" data-project="4">查看详情</a>
+                            </div>
+                        </div>
+                        <div class="portfolio-item">
+                            <img src="assets/project-5/project-5.png" alt="时光年轮慢闪空间" class="portfolio-img">
+                            <div class="portfolio-content">
+                                <h3>时光年轮慢闪空间</h3>
+                                <p>以"穿上温柔，带走一页布的记忆"为主题，构建一个融合视觉、触觉、创作与情绪共鸣的立体叙事场域。</p>
+                                <a href="#" class="btn" data-project="5">查看详情</a>
+                            </div>
+                        </div>
+                        <div class="portfolio-item">
+                            <img src="assets/project-6/project-6.png" alt="HapCom-S" class="portfolio-img">
+                            <div class="portfolio-content">
+                                <h3>HapCom-S</h3>
+                                <p>构建"人在回路"的触觉反馈系统，利用无人机集群作为感知延伸，辅助单兵作战的智能可穿戴设备。</p>
+                                <a href="#" class="btn" data-project="6">查看详情</a>
+                            </div>
+                        </div>
+                        <div class="portfolio-item">
+                            <video src="assets/project-7/project-7.mp4" class="portfolio-img" autoplay loop muted playsinline></video>
+                            <div class="portfolio-content">
+                                <h3>云端小屋</h3>
+                                <p>基于OpenGL开发的3D渲染与交互应用，构建悬浮于天空中的房间场景，集成模型加载、动画播放和实时渲染功能。</p>
+                                <a href="#" class="btn" data-project="7">查看详情</a>
+                            </div>
+                        </div>
+                        <div class="portfolio-item">
+                            <img src="assets/project-8/project-8.png" alt="学院院衫设计" class="portfolio-img">
+                            <div class="portfolio-content">
+                                <h3>学院院衫设计</h3>
+                                <p>浙江大学计算机科学与技术学院2024级院衫设计，结合学院特色，传递"每一位同学都灿若星辰"的美好寓意。</p>
+                                <a href="#" class="btn" data-project="8">查看详情</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-next" aria-label="下一页">›</button>
+                <div class="carousel-indicators"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 大图查看模态框 -->
+    <div id="image-viewer-modal" class="image-viewer-modal">
+        <div class="image-viewer-overlay"></div>
+        <button class="image-viewer-close">&times;</button>
+        <button class="image-viewer-prev">‹</button>
+        <button class="image-viewer-next">›</button>
+        <div class="image-viewer-content">
+            <img id="image-viewer-img" src="" alt="">
+            <video id="image-viewer-video" src="" controls autoplay loop muted playsinline style="display: none;"></video>
+        </div>
+        <div class="image-viewer-counter"></div>
+    </div>
+
+    <!-- 项目详情模态框 -->
+    <div id="project-modal" class="project-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="project-detail">
+                <div class="project-header">
+                    <h2 id="project-title" class="project-title"></h2>
+                    <p id="project-subtitle" class="project-subtitle"></p>
+                </div>
+                <div class="project-body">
+                    <div class="project-image-section">
+                        <div id="project-image" class="project-main-image"></div>
+                        <div id="project-images-container" class="project-images-container"></div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-section">
+                            <h3>项目概述</h3>
+                            <p id="project-description"></p>
+                        </div>
+                        <div class="project-section">
+                            <h3>设计特色</h3>
+                            <ul id="project-features"></ul>
+                        </div>
+                        <div class="project-section">
+                            <h3>技术要点</h3>
+                            <p id="project-tech"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-footer">
+                    <button class="btn modal-back-btn">返回作品集</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 技能 -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">设计技能</h2>
+            <div class="skills-layout">
+                <div class="skills-left">
+                    <div class="skill-domain">
+                        <div class="skill-domain-content">
+                            <div class="skill-domain-number">01</div>
+                            <h3>交互体验与视觉设计</h3>
+                            <p>熟练运用 Figma、Procreate 及 3D 建模软件，打造高精度的界面与 IP 角色。具备 AIGC 生图/生视频与剪辑能力，能高效输出极具感染力的多媒体视觉内容。</p>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Figma/Procreate</span>
+                                <span class="skill-tag">Rhino/Blender</span>
+                                <span class="skill-tag">AIGC/Video</span>
+                                <span class="skill-tag">IP Design</span>
+                            </div>
+                        </div>
+                        <div class="skill-domain-image">
+                            <img src="assets/skill/1.png" alt="交互体验与视觉设计">
+                        </div>
+                    </div>
+                    <div class="skill-domain">
+                        <div class="skill-domain-content">
+                            <div class="skill-domain-number">02</div>
+                            <h3>沉浸式技术与原型开发</h3>
+                            <p>专注于 AR/MR 及空间计算领域，拥有 C++/OpenGL 底层开发与智能硬件集成能力。擅长构建虚实融合的沉浸式场景，拓展感官体验的边界。</p>
+                            <div class="skill-tags">
+                                <span class="skill-tag">AR/MR/VR</span>
+                                <span class="skill-tag">C++/OpenGL</span>
+                                <span class="skill-tag">Hardware</span>
+                                <span class="skill-tag">Creative Coding</span>
+                            </div>
+                        </div>
+                        <div class="skill-domain-image">
+                            <img src="assets/skill/2.png" alt="沉浸式技术与原型开发">
+                        </div>
+                    </div>
+                    <div class="skill-domain">
+                        <div class="skill-domain-content">
+                            <div class="skill-domain-number">03</div>
+                            <h3>服务策略与团队协作</h3>
+                            <p>具备宏观的服务设计思维与全案策划能力，能统筹"线上+线下"的复杂体验流程。善于使用飞书/语雀进行团队敏捷管理，以高效的沟通与领导力推动项目高质量落地。</p>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Service Design</span>
+                                <span class="skill-tag">Team Leadership</span>
+                                <span class="skill-tag">Lark/Yuque</span>
+                                <span class="skill-tag">Project Management</span>
+                            </div>
+                        </div>
+                        <div class="skill-domain-image">
+                            <img src="assets/skill/3.png" alt="服务策略与团队协作">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我 -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">联系我</h2>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <input type="text" placeholder="您的姓名" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="您的邮箱" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="您的留言" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">发送消息</button>
+                </form>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>zyy1774006511@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>18257720116</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 朱沅雅 - 工业设计作品集</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-weixin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动（排除项目详情按钮）
+        document.querySelectorAll('a[href^="#"]:not([data-project])').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // ========== 作品集轮播功能 ==========
+        
+        (function initCarousel() {
+            const carouselWrapper = document.querySelector('.portfolio-carousel-wrapper');
+            const carouselGrid = document.querySelector('.portfolio-grid');
+            const prevBtn = document.querySelector('.carousel-prev');
+            const nextBtn = document.querySelector('.carousel-next');
+            const indicatorsContainer = document.querySelector('.carousel-indicators');
+            
+            if (!carouselWrapper || !carouselGrid || !prevBtn || !nextBtn) return;
+            
+            let currentPage = 0;
+            let itemsPerPage = 6;
+            let totalItems = 0;
+            let totalPages = 0;
+            let isTransitioning = false;
+            let touchStartX = 0;
+            let touchEndX = 0;
+            let isDragging = false;
+            let startX = 0;
+            let currentX = 0;
+            let offsetX = 0;
+            
+            // 计算每页显示数量（根据屏幕大小）
+            function calculateItemsPerPage() {
+                const width = window.innerWidth;
+                if (width <= 768) {
+                    itemsPerPage = 1;
+                } else {
+                    itemsPerPage = 3; /* 平板端和桌面端都是每页3个项目 */
+                }
+            }
+            
+            // 初始化轮播
+            function init() {
+                calculateItemsPerPage();
+                totalItems = carouselGrid.children.length;
+                totalPages = Math.ceil(totalItems / itemsPerPage);
+                
+                // 创建指示器
+                createIndicators();
+                
+                // 设置初始状态
+                updateCarousel();
+                
+                // 监听窗口大小变化
+                let resizeTimer;
+                window.addEventListener('resize', function() {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(function() {
+                        calculateItemsPerPage();
+                        totalPages = Math.ceil(totalItems / itemsPerPage);
+                        if (currentPage >= totalPages) {
+                            currentPage = Math.max(0, totalPages - 1);
+                        }
+                        createIndicators();
+                        updateCarousel();
+                    }, 250);
+                });
+            }
+            
+            // 创建指示器
+            function createIndicators() {
+                indicatorsContainer.innerHTML = '';
+                for (let i = 0; i < totalPages; i++) {
+                    const dot = document.createElement('button');
+                    dot.classList.add('carousel-dot');
+                    if (i === currentPage) {
+                        dot.classList.add('active');
+                    }
+                    dot.setAttribute('aria-label', `跳转到第${i + 1}页`);
+                    dot.addEventListener('click', function() {
+                        if (!isTransitioning) {
+                            goToPage(i);
+                        }
+                    });
+                    indicatorsContainer.appendChild(dot);
+                }
+            }
+            
+            // 计算每页的宽度
+            function calculatePageWidth() {
+                const firstItem = carouselGrid.children[0];
+                if (!firstItem) return carouselWrapper.offsetWidth;
+                
+                const itemWidth = firstItem.offsetWidth;
+                // 获取实际的gap值（从计算样式）
+                const gridStyles = window.getComputedStyle(carouselGrid);
+                const gapValue = parseFloat(gridStyles.gap) || 32; // 默认2rem = 32px
+                return itemsPerPage * itemWidth + (itemsPerPage - 1) * gapValue;
+            }
+            
+            // 更新轮播位置和状态
+            function updateCarousel(skipTransitionCheck) {
+                // 允许在过渡期间更新位置（用于goToPage）
+                if (!skipTransitionCheck && isTransitioning) return;
+                
+                const pageWidth = calculatePageWidth();
+                const translateX = -(currentPage * pageWidth);
+                
+                carouselGrid.style.transform = `translateX(${translateX + offsetX}px)`;
+                
+                // 更新按钮状态
+                prevBtn.classList.toggle('disabled', currentPage === 0); // 左边按钮在第一页禁用
+                nextBtn.classList.toggle('disabled', currentPage >= totalPages - 1); // 右边按钮在最后一页禁用
+                
+                // 更新指示器
+                const dots = indicatorsContainer.querySelectorAll('.carousel-dot');
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentPage);
+                });
+            }
+            
+            // 跳转到指定页
+            function goToPage(page) {
+                if (isTransitioning || page < 0 || page >= totalPages) return;
+                
+                isTransitioning = true;
+                offsetX = 0;
+                currentPage = page;
+                carouselGrid.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+                updateCarousel(true); // 允许在过渡期间更新位置
+                
+                setTimeout(function() {
+                    isTransitioning = false;
+                    carouselGrid.style.transition = '';
+                }, 500);
+            }
+            
+            // 上一页
+            function prevPage() {
+                if (currentPage > 0 && !isTransitioning) {
+                    goToPage(currentPage - 1);
+                }
+            }
+            
+            // 下一页
+            function nextPage() {
+                if (currentPage < totalPages - 1 && !isTransitioning) {
+                    goToPage(currentPage + 1);
+                }
+            }
+            
+            // 按钮事件
+            prevBtn.addEventListener('click', prevPage);
+            nextBtn.addEventListener('click', nextPage);
+            
+            // 触摸事件支持
+            carouselWrapper.addEventListener('touchstart', function(e) {
+                if (isTransitioning) return;
+                touchStartX = e.touches[0].clientX;
+                carouselGrid.style.transition = 'none';
+            }, { passive: true });
+            
+            carouselWrapper.addEventListener('touchmove', function(e) {
+                if (isTransitioning) return;
+                touchEndX = e.touches[0].clientX;
+                offsetX = touchEndX - touchStartX;
+                const pageWidth = calculatePageWidth();
+                const translateX = -(currentPage * pageWidth);
+                
+                // 限制滑动范围
+                const maxOffset = pageWidth * 0.3;
+                offsetX = Math.max(-maxOffset, Math.min(maxOffset, offsetX));
+                
+                carouselGrid.style.transform = `translateX(${translateX + offsetX}px)`;
+            }, { passive: true });
+            
+            carouselWrapper.addEventListener('touchend', function() {
+                if (isTransitioning) return;
+                carouselGrid.style.transition = 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                
+                const threshold = 50; // 滑动阈值
+                const diff = touchEndX - touchStartX;
+                
+                if (Math.abs(diff) > threshold) {
+                    if (diff > 0 && currentPage > 0) {
+                        // 向右滑动，上一页
+                        prevPage();
+                    } else if (diff < 0 && currentPage < totalPages - 1) {
+                        // 向左滑动，下一页
+                        nextPage();
+                    } else {
+                        // 回弹到当前位置
+                        offsetX = 0;
+                        updateCarousel();
+                    }
+                } else {
+                    // 回弹到当前位置
+                    offsetX = 0;
+                    updateCarousel();
+                }
+                
+                setTimeout(function() {
+                    carouselGrid.style.transition = '';
+                }, 300);
+            }, { passive: true });
+            
+            // 鼠标拖拽支持（桌面端）
+            carouselWrapper.addEventListener('mousedown', function(e) {
+                if (isTransitioning || window.innerWidth <= 768) return;
+                isDragging = true;
+                startX = e.clientX;
+                currentX = startX;
+                carouselGrid.style.transition = 'none';
+                carouselWrapper.style.cursor = 'grabbing';
+            });
+            
+            document.addEventListener('mousemove', function(e) {
+                if (!isDragging || isTransitioning) return;
+                currentX = e.clientX;
+                offsetX = currentX - startX;
+                const pageWidth = calculatePageWidth();
+                const translateX = -(currentPage * pageWidth);
+                
+                // 限制拖拽范围
+                const maxOffset = pageWidth * 0.3;
+                offsetX = Math.max(-maxOffset, Math.min(maxOffset, offsetX));
+                
+                carouselGrid.style.transform = `translateX(${translateX + offsetX}px)`;
+            });
+            
+            document.addEventListener('mouseup', function() {
+                if (!isDragging || isTransitioning) return;
+                isDragging = false;
+                carouselWrapper.style.cursor = '';
+                carouselGrid.style.transition = 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                
+                const threshold = 50;
+                const diff = currentX - startX;
+                
+                if (Math.abs(diff) > threshold) {
+                    if (diff > 0 && currentPage > 0) {
+                        prevPage();
+                    } else if (diff < 0 && currentPage < totalPages - 1) {
+                        nextPage();
+                    } else {
+                        offsetX = 0;
+                        updateCarousel();
+                    }
+                } else {
+                    offsetX = 0;
+                    updateCarousel();
+                }
+                
+                setTimeout(function() {
+                    carouselGrid.style.transition = '';
+                }, 300);
+            });
+            
+            // 防止拖拽时选中文本
+            carouselWrapper.addEventListener('selectstart', function(e) {
+                if (isDragging) {
+                    e.preventDefault();
+                }
+            });
+            
+            // 初始化
+            init();
+        })();
+
+        // ========== 项目详情功能 ==========
+        
+        // 项目数据对象
+        const projects = {
+            1: {
+                title: "Braille Bloom",
+                subtitle: "盲文药历",
+                icon: "💊",
+                images: ["assets/project-1/project-1-detail-1.png", "assets/project-1/project-1-detail-2.png", {type: "iframe", src: "https://player.bilibili.com/player.html?bvid=BV1Vj69BkEC5&page=1&high_quality=1"}],
+                description: "Braille Bloom（盲文药历），一款专为视障群体设计的\"药盒+周历\"二合一产品。核心目标是解决视障人士难以辨别药物与感知时间的痛点，辅助其独立、安全地管理每日用药。通过将药盒与周历功能融合，不仅提供药物存储功能，更成为视障者感知周次时间的工具。",
+                features: [
+                    "包容性交互：采用\"英文（供亲友协助）\"与\"盲文（供用户自查）\"双重标识系统，兼顾不同使用场景，让明眼人和视障用户都能准确识别星期信息",
+                    "触觉引导：通过立体箭头指示旋转方向，配合圆润的造型与安抚色调，符合盲人操作直觉，整体设计简洁易用",
+                    "旋转分药结构：内置7个独立隔舱对应一周药量，通过旋转外壳精准定位当日药物，确保用药准确性",
+                    "防遗撒设计：创新采用底部接药杯分离结构，旋转后药物自动落入杯中，有效避免倾倒时洒落或过量误食",
+                    "安全用药流程：从药物填装到精准取药，形成完整的闭环体验，保障视障用户的用药安全"
+                ],
+                tech: "旋转分药结构：内置7个独立隔舱，旋转定位，精准管理一周药量。分离式接药杯：创新底部出药设计，防止倾倒洒落与过量误食。包容性交互：采用英文与盲文双重标识，提升无障碍体验。"
+            },
+            2: {
+                title: "汴京雅集",
+                subtitle: "网易《逆水寒》IP衍生沉浸式国风市集",
+                icon: "🏮",
+                images: ["assets/project-2/project-2-detail-1.png", "assets/project-2/project-2-detail-2.jpg"],
+                description: "网易《逆水寒》IP衍生的沉浸式国风市集活动。融合游戏经典场景与AR技术，主打\"实景探案\"玩法，兼顾轻量化游园集章。通过还原游戏名场面和多元互动体验，构建真实的江湖氛围，让玩家在现实世界中体验游戏世界的魅力。",
+                features: [
+                    "场景复刻：还原\"许愿墙\"、\"大宋牢房\"及\"天雷之罚\"等游戏名场面，构建真实的江湖氛围",
+                    "多元互动：设有DIY手作坊、古风摄影摊位及官方兑奖处，动线呈S型布局，优化游览节奏",
+                    "AR虚实交互：通过手机扫描现场灯笼/道具触发AR线索，实现与虚拟NPC的跨次元对话",
+                    "双线玩法机制：深度线（搜证推理、追缉真凶）和休闲线（快速集章、打卡兑奖），满足不同玩家需求",
+                    "沉浸式体验：融合游戏经典场景与AR技术，打造从游戏到现实的完整体验闭环"
+                ],
+                tech: "AR虚实交互：扫描实物（灯笼/道具）触发线索，实现与虚拟NPC跨次元对话。双线玩法机制：设计\"深度搜证推理\"与\"休闲集章打卡\"两条路径。空间互动整合：结合动线优化与互动装置，打造沉浸式环境。"
+            },
+            3: {
+                title: "AlertMassage Pillow",
+                subtitle: "防疲劳驾驶按摩头枕",
+                icon: "🚗",
+                images: ["assets/project-3/project-3-detail-1.png", "assets/project-3/project-3-detail-2.png", "assets/project-3/project-3-detail-3.png", "assets/project-3/project-3-detail-4.png", "assets/project-3/project-3-detail-5.png"],
+                description: "AlertMassage Pillow（防疲劳驾驶按摩头枕），一款集\"实时监测\"与\"主动干预\"于一体的智能车载硬件。核心目标是针对疲劳驾驶这一安全隐患，通过生理信号分析与物理刺激手段，辅助驾驶员保持清醒。",
+                features: [
+                    "穴位靶向：精准作用于颈后\"风池穴\" (GB20)，利用中医理论促进脑部供氧，快速提神",
+                    "无感交互：采用人体工学头枕形态，利用驾驶员自然倚靠的习惯，实现零学习成本的\"隐形\"守护",
+                    "精准监测：基于PPG/ECG技术分析心率变异性（LF/HF比值），将疲劳状态量化分级",
+                    "冷感干预：内置热电制冷芯片，提供21°C恒温冷敷，通过冷刺激激活交感神经",
+                    "智能闭环：算法自动判定疲劳阈值（如LF/HF > 1.4），一旦检测到早期疲劳即自动启动\"制冷+按摩\"模式"
+                ],
+                tech: "精准生物监测：基于PPG/ECG分析心率变异性 (LF/HF)，量化疲劳分级。智能闭环算法：自动判定疲劳阈值，智能启动干预模式。热电制冷与穴位刺激：21°C恒温冷敷颈后\"风池穴\"，结合按摩促进脑部供氧。"
+            },
+            4: {
+                title: "MindNest",
+                subtitle: "情绪避难所",
+                icon: "🌈",
+                images: ["assets/project-4/project-4-detail-1.png", {type: "iframe", src: "https://player.bilibili.com/player.html?bvid=BV1Lf6dBQEFc&page=1&high_quality=1"}],
+                description: "针对18-35岁人群普遍存在的焦虑痛点，旨在打造一个触手可及的\"情绪避难所 (Emotional Refuge)\"。区别于传统心理产品严肃、枯燥、高门槛的弊端，MindNest倡导\"去医疗化\"和\"自然疗愈\"，被定义为一款\"科学的沉浸式心理按摩仪\"。Slogan：The Place Your Mind Comes Home To (让心灵回家)。",
+                features: [
+                    "双端闭环架构：结合MR端的深度沉浸式干预与移动端的长效行为激励（心灵之树），打通虚实体验",
+                    "视觉降噪风格：采用极简蜡笔风与低饱和度的莫兰迪色系（鼠尾草绿、婴儿蓝等），营造无压力的视觉体验，给眼睛做SPA",
+                    "情感化伙伴Nomi：塑造了可爱、无害的治愈系幽灵角色Nomi。支持外观定制，通过\"利他疗愈\"机制（抚摸、拥抱Nomi），利用\"被需要感\"提升用户的自我效能感",
+                    "趣味化体验：将枯燥的CBT（认知行为疗法）转化为有趣的互动游戏，让疗愈充满成就感",
+                    "AI驱动的情绪评估：利用NLP技术分析日常对话，隐形评估焦虑等级（Level 1-3），并智能推荐相应的疗愈路径"
+                ],
+                tech: "AI情绪评估：利用NLP技术分析对话，隐形评估焦虑等级并推荐方案。生物反馈可视化：将心率数据实时转化为环境色调变化 (4-7-8呼吸训练)。沉浸式手势交互：基于Apple HIG规范，实现抚摸、拥抱等高精度情感互动。"
+            },
+            5: {
+                title: "时光年轮慢闪空间",
+                subtitle: "MOTARA CHOLIE × 2025秋 慢闪空间提案",
+                icon: "⏰",
+                images: ["assets/project-5/project-5-detail-1.png", "assets/project-5/project-5-detail-2.png", "assets/project-5/project-5-detail-3.png", "assets/project-5/project-5-detail-4.png", "assets/project-5/project-5-detail-5.png"],
+                description: "以\"穿上温柔，带走一页布的记忆\"为主题，构建一个融合视觉、触觉、创作与情绪共鸣的立体叙事场域。空间定位为\"慢闪空间\"，旨在通过沉浸式体验，传达品牌\"温柔的力量\"与\"无畏时光\"的价值观，帮助女性顾客寻找独一无二的自己。目标客群为23-35岁的都市职场女性及25-40岁的中高收入家庭主妇。",
+                features: [
+                    "时光年轮布艺装置：3米见方的巨大年轮，用大地色系品牌布料手工卷叠而成，象征时间沉淀与成长",
+                    "温暖撞色美学：明亮珊瑚红与深邃栗色的撞色设计，象征女性内在温柔与力量的平衡",
+                    "撕布×创作机制：年轮装置外圈布料可抽取，顾客可参与植物拓印、水转印或布艺折叠",
+                    "AI色彩测试：智能镜像识别肤色、发色和瞳色，生成专属季节色型及风格关键词",
+                    "材质语言：丝绒、亚麻、金属与松枝的交织，构建理性又诗意的极简空间"
+                ],
+                tech: "AI色彩识别技术：应用于互动环节，提升科技感。空间与图形融合：整合环境图形与互动装置，打造沉浸式体验。销售转化闭环：实现从互动体验到商业销售的自然流转。"
+            },
+            6: {
+                title: "HapCom-S",
+                subtitle: "触觉反馈作战辅助系统",
+                icon: "🎯",
+                images: ["assets/project-6/project-6-detail-1.png", "assets/project-6/project-6-detail-2.png", "assets/project-6/project-6-detail-3.png", "assets/project-6/project-6-detail-4.jpg"],
+                description: "针对敌控城镇攻坚作战的高危场景，构建一套\"人在回路\"的触觉反馈系统。利用无人机集群作为感知延伸，辅助单兵作战。解决作战人员双手持械、视线聚焦威胁、听觉易受干扰的困境，提供稳定、并行的战场信息获取渠道。",
+                features: [
+                    "Eyes-free交互理念：在不占用视觉和听觉通道、不影响手部操作的前提下进行信息传递",
+                    "可穿戴触觉接口：采用可穿戴触觉反馈接口，将信息直接作用于身体触觉",
+                    "人-机集群协同：利用无人机集群在上空分层部署，作为作战人员的\"感知器官\"延伸",
+                    "多模态信息重构：将视觉/数据流信息重构为触觉反馈信号，建立高优先级信息传输通道",
+                    "直觉化感知：将复杂的战场数据转化为直观的触觉信号，降低认知加工成本"
+                ],
+                tech: "多技术融合：集成无人机集群、触觉反馈与多模态信息处理。人机协同算法：增强态势感知能力，辅助作战决策。"
+            },
+            7: {
+                title: "云端小屋",
+                subtitle: "基于OpenGL的3D渲染应用",
+                icon: "☁️",
+                images: ["assets/project-7/project-7-detail-1.png", "assets/project-7/project-7-detail-2.mp4", "assets/project-7/project-7-detail-3.png", "assets/project-7/project-7-detail-4.png"],
+                description: "构建了一个悬浮于天空中的房间场景，背景为天空盒（Skybox）。核心元素包括静态的房间模型和一只通过OBJ序列帧播放动画的猫咪。这是一个基于OpenGL（Application框架）开发的3D渲染与交互应用，集成了模型加载、动画播放、实时渲染和用户交互功能，旨在展示底层的图形渲染能力。",
+                features: [
+                    "可视化交互控制：集成ImGui控制面板，允许用户在运行时实时调节光照属性、材质参数和动画播放帧率",
+                    "全方位漫游体验：提供完善的相机控制系统，支持鼠标左键旋转、右键平移、滚轮缩放以及键盘W/A/S/D进行水平面漫游",
+                    "动态创作能力：支持用户在当前动画帧旁边实时生成基本几何体，并支持将整个场景导出为单一OBJ文件",
+                    "自定义渲染管线：实现Shadow Pass（阴影贴图生成）、Forward Pass（Blinn-Phong主渲染）和Skybox Pass（天空盒绘制）",
+                    "自研I/O系统：不依赖第三方库，自主实现ObjIO和MtlIO类，支持序列帧动画加载和场景导出算法"
+                ],
+                tech: "底层框架开发：基于OpenGL与Application框架构建。自定义渲染管线：实现实时阴影 (Shadow Map) 与复杂光照计算。动态光源系统：支持多种光源类型及参数 (衰减系数) 实时调节。"
+            },
+            8: {
+                title: "学院院衫设计",
+                subtitle: "浙江大学计算机学院2024级院衫",
+                icon: "👕",
+                images: ["assets/project-8/project-8-detail-1.png", "assets/project-8/project-8-detail-2.png"],
+                description: "专为浙江大学（ZJU）计算机学院2024级新生设计的文化衫。旨在通过服饰语言增强学院归属感，将学校标志性元素（灿若星辰灯）与计算机学科特色（编程语言）相结合，传递\"每一位同学都灿若星辰\"的美好寓意。",
+                features: [
+                    "正面视觉——身份标识：采用简化的\"灿若星辰灯\"图形，既是浙大的精神地标，也象征学子如星辰般闪耀，下方标注\"ZJU CCST\"明确学院身份",
+                    "背面视觉——双重个性化方案：提供Python主题（蓝黄配色）和GO语言主题（青绿配色）两种方案，满足不同学生偏好",
+                    "Python主题设计：融合Python经典的双蛇图标与程序符号，配有可爱的小蛇插画，蓝色代表沉稳（代码逻辑），黄色代表活力（创新）",
+                    "GO语言主题设计：采用青绿配色，背面设计有醒目的\"GO\"字体变形及标志性的Gopher（地鼠）吉祥物头像，风格清新",
+                    "整体风格：走简洁日常路线，融入卡通涂鸦风，图案采用非对称的斜向印刷布局，打破沉闷，更具年轻潮流感"
+                ],
+                tech: "数字手绘创作：全程使用Procreate，保留涂鸦风格的手作质感。符号视觉化：创造性地将编程符号转化为装饰元素。色彩心理学应用：利用撞色 (蓝/黄) 与单色 (绿) 体系匹配用户性格与情绪。"
+            }
+        };
+
+        // 获取DOM元素
+        const modal = document.getElementById('project-modal');
+        const modalOverlay = document.querySelector('.modal-overlay');
+        const modalClose = document.querySelector('.modal-close');
+        const modalBackBtn = document.querySelector('.modal-back-btn');
+        const projectTitle = document.getElementById('project-title');
+        const projectSubtitle = document.getElementById('project-subtitle');
+        const projectImage = document.getElementById('project-image');
+        const projectImagesContainer = document.getElementById('project-images-container');
+        const projectDescription = document.getElementById('project-description');
+        const projectFeatures = document.getElementById('project-features');
+        const projectTech = document.getElementById('project-tech');
+
+        // 显示项目详情
+        function showProjectDetail(projectId) {
+            const project = projects[projectId];
+            if (!project) return;
+
+            // 填充项目信息
+            projectTitle.textContent = project.title;
+            projectSubtitle.textContent = project.subtitle;
+            projectDescription.textContent = project.description;
+            projectTech.textContent = project.tech;
+
+            // 处理图片和视频显示
+            if (project.images && project.images.length > 0) {
+                // 如果有图片/视频，隐藏图标，显示内容
+                projectImage.style.display = 'none';
+                projectImagesContainer.innerHTML = '';
+                projectImagesContainer.classList.add('active');
+                
+                // 先过滤出所有图片（用于大图查看器，排除视频和iframe）
+                const imageList = project.images.filter(src => {
+                    if (typeof src === 'object') return false; // 排除iframe对象
+                    return !/\.(mp4|webm|ogg|mov)$/i.test(src); // 排除视频文件
+                });
+                
+                project.images.forEach((mediaSrc, index) => {
+                    // 检查是否为iframe嵌入代码对象
+                    if (typeof mediaSrc === 'object' && mediaSrc.type === 'iframe') {
+                        // 创建iframe元素
+                        const iframe = document.createElement('iframe');
+                        iframe.src = mediaSrc.src;
+                        iframe.className = 'project-detail-image project-detail-iframe';
+                        iframe.frameBorder = '0';
+                        iframe.scrolling = 'no';
+                        iframe.allowFullscreen = true;
+                        iframe.setAttribute('allowfullscreen', 'true');
+                        projectImagesContainer.appendChild(iframe);
+                    } else if (typeof mediaSrc === 'string') {
+                        // 根据文件扩展名判断是图片还是视频
+                        const isVideo = /\.(mp4|webm|ogg|mov)$/i.test(mediaSrc);
+                        
+                        if (isVideo) {
+                            // 创建视频元素
+                            const video = document.createElement('video');
+                            video.src = mediaSrc;
+                            video.className = 'project-detail-image';
+                            video.autoplay = true;
+                            video.loop = true;
+                            video.muted = true;
+                            video.playsInline = true;
+                            video.controls = true; // 允许用户控制播放
+                            projectImagesContainer.appendChild(video);
+                        } else {
+                            // 创建图片元素
+                            const img = document.createElement('img');
+                            img.src = mediaSrc;
+                            img.alt = project.title;
+                            img.className = 'project-detail-image';
+                            // 添加点击事件，展开大图（使用图片列表中的索引）
+                            img.addEventListener('click', function() {
+                                const imageIndex = imageList.indexOf(mediaSrc);
+                                showImageViewer(imageList, imageIndex);
+                            });
+                            projectImagesContainer.appendChild(img);
+                        }
+                    }
+                });
+            } else {
+                // 如果没有图片/视频，显示图标
+                projectImage.style.display = 'flex';
+                projectImage.textContent = project.icon;
+                projectImage.style.fontSize = '5rem';
+                projectImagesContainer.classList.remove('active');
+                projectImagesContainer.innerHTML = '';
+            }
+
+            // 填充特色列表
+            projectFeatures.innerHTML = '';
+            project.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = feature;
+                projectFeatures.appendChild(li);
+            });
+
+            // 显示模态框
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // 禁止背景滚动
+
+            // 重置滚动位置到顶部（在显示后立即重置，确保生效）
+            const modalContent = document.querySelector('.modal-content');
+            if (modalContent) {
+                modalContent.scrollTop = 0;
+                // 使用 requestAnimationFrame 确保在DOM更新后重置
+                requestAnimationFrame(() => {
+                    modalContent.scrollTop = 0;
+                });
+            }
+        }
+
+        // 隐藏项目详情
+        function hideProjectDetail() {
+            modal.classList.remove('active');
+            document.body.style.overflow = ''; // 恢复滚动
+        }
+
+        // 监听"查看详情"按钮点击
+        document.querySelectorAll('[data-project]').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const projectId = this.getAttribute('data-project');
+                showProjectDetail(projectId);
+            });
+        });
+
+        // 关闭按钮事件
+        modalClose.addEventListener('click', hideProjectDetail);
+        modalBackBtn.addEventListener('click', hideProjectDetail);
+
+        // 点击背景关闭
+        modalOverlay.addEventListener('click', hideProjectDetail);
+
+        // ESC键关闭
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                hideProjectDetail();
+            }
+        });
+
+        // ========== 大图查看器功能 ==========
+        
+        const imageViewerModal = document.getElementById('image-viewer-modal');
+        const imageViewerImg = document.getElementById('image-viewer-img');
+        const imageViewerVideo = document.getElementById('image-viewer-video');
+        const imageViewerClose = document.querySelector('.image-viewer-close');
+        const imageViewerPrev = document.querySelector('.image-viewer-prev');
+        const imageViewerNext = document.querySelector('.image-viewer-next');
+        const imageViewerOverlay = document.querySelector('.image-viewer-overlay');
+        const imageViewerCounter = document.querySelector('.image-viewer-counter');
+        
+        let currentImageIndex = 0;
+        let currentImageList = [];
+        
+        // 显示大图查看器
+        function showImageViewer(imageList, index = 0) {
+            if (imageList.length === 0) return; // 如果没有图片，不显示
+            
+            currentImageList = imageList;
+            currentImageIndex = Math.max(0, Math.min(index, imageList.length - 1));
+            
+            updateImageViewer();
+            imageViewerModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // 更新大图查看器内容
+        function updateImageViewer() {
+            const currentSrc = currentImageList[currentImageIndex];
+            const isVideo = /\.(mp4|webm|ogg|mov)$/i.test(currentSrc);
+            
+            if (isVideo) {
+                imageViewerImg.style.display = 'none';
+                imageViewerVideo.style.display = 'block';
+                imageViewerVideo.src = currentSrc;
+            } else {
+                imageViewerVideo.style.display = 'none';
+                imageViewerImg.style.display = 'block';
+                imageViewerImg.src = currentSrc;
+                imageViewerImg.alt = `图片 ${currentImageIndex + 1} / ${currentImageList.length}`;
+            }
+            
+            // 更新计数器
+            imageViewerCounter.textContent = `${currentImageIndex + 1} / ${currentImageList.length}`;
+            
+            // 更新按钮状态
+            imageViewerPrev.disabled = currentImageIndex === 0;
+            imageViewerNext.disabled = currentImageIndex === currentImageList.length - 1;
+        }
+        
+        // 关闭大图查看器
+        function hideImageViewer() {
+            imageViewerModal.classList.remove('active');
+            document.body.style.overflow = '';
+            // 停止视频播放
+            if (imageViewerVideo) {
+                imageViewerVideo.pause();
+                imageViewerVideo.src = '';
+            }
+        }
+        
+        // 上一张
+        function prevImage() {
+            if (currentImageIndex > 0) {
+                currentImageIndex--;
+                updateImageViewer();
+            }
+        }
+        
+        // 下一张
+        function nextImage() {
+            if (currentImageIndex < currentImageList.length - 1) {
+                currentImageIndex++;
+                updateImageViewer();
+            }
+        }
+        
+        // 绑定事件
+        imageViewerClose.addEventListener('click', hideImageViewer);
+        imageViewerOverlay.addEventListener('click', hideImageViewer);
+        imageViewerPrev.addEventListener('click', prevImage);
+        imageViewerNext.addEventListener('click', nextImage);
+        
+        // 键盘操作
+        document.addEventListener('keydown', function(e) {
+            if (!imageViewerModal.classList.contains('active')) return;
+            
+            if (e.key === 'Escape') {
+                hideImageViewer();
+            } else if (e.key === 'ArrowLeft') {
+                prevImage();
+            } else if (e.key === 'ArrowRight') {
+                nextImage();
+            }
+        });
+
+        // ========== 原有功能 ==========
+
+        // 表单提交
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('感谢您的留言！我会尽快回复您。');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
